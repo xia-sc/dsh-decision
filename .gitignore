@@ -11,3 +11,8 @@ test-reports/
 
 # 本地测试图片（probe2.mjs 需要时用 Pillow 生成）
 .bench/test.png
+
+# 兼容性检查临时工作区（本地）
+.compat-work/
+.tmp-asar-header.json
+.tmp-npm-cache/

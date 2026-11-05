@@ -3,6 +3,32 @@
 本文件记录 `@xia-sc/dsh-decision` 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.2] — 2026-11-05
+
+DSH **0.2.2-rc.1** 兼容性测试版：**无运行时代码变更**（`index.js` / `client.js` 的工具、路由与 UI 行为与
+0.2.1 完全一致），仅更新兼容性声明并记录本轮验证。
+
+### 测试
+
+- 兼容性实测（DSH 0.2.2-rc.1，桌面版）：Host 工具真实调用（`decision_info`/`decision_ask`）与 `/result`
+  回放 200、5 条同源路由矩阵、Client 两个槽位与样式注入、设置页「决策模型」GUI 实测、12 个主题 token、
+  `engines.dsh` 放行均通过。
+- 契约差分（0.2.1-rc.5 → 0.2.2-rc.1，44 包逐文件哈希）：插件依赖的工具注册/输出校验/`exec`/
+  webserver/credentials/locale/slots/HMR 均无破坏性变化；`dsh-tools/lib/types/json-schema.js`、
+  `dsh-credentials(-local)`、`dsh-tool-call-timeout-policy`、`dsh-client-ui-renderer`、`dsh-client-hmr`
+  等关键包逐字节未变。
+- 结构性变化（不影响现有用法）：PTC 执行器拆为 `dsh-tool-executor-{native,ptc}`（默认 native，
+  `ptc` preset 才走 `run_code`）；locale 内置语言 2 → 8；bundle 新增可选 `platforms`/`listedByDefault`；
+  Web 前端 401 认证仍只拦 `/`。
+- 用 0.2.2-rc.1 真实校验器复核插件 4 个 schema 与返回样本：`assertSupportedJsonSchema` 全 PASS、
+  `validateJsonSchemaValue` 全 PASS、PTC `jsonSchemaToTs`/`jsonSchemaToPy` 不抛错（含负向对照）。
+- 回归：`smoke-regressions` 141/141、`preflight ok`、`node --check` ×2、`smoke-client ok`。
+
+### 已知限制（建议列入后续版本）
+
+- 0.2.2 新增 6 种界面语言（ja/es/fr/de/ru/pt）时，插件设置页与卡片回退显示英文。
+- 0.2.2 新增 `settings.section.icon` 槽，插件未注册导航图标（使用默认图标）。
+
 ## [0.2.1] — 2026-10-30
 
 DSH **0.2.1-rc.5** 兼容性测试修复版。参数形状与返回结构不变。
